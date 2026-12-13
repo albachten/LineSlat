@@ -10,7 +10,7 @@ A board with the RFM95W LoRa module fitted is the **master**. It receives fire c
 
 Firmware builds with the custom LineSlat board variant (`PlatformIO/Pyro/LineSlat/variants/lineslat/variant.cpp`). Its pin numbering matches the Adafruit Feather M0 / Arduino Zero. Every pin is referred to below by its Arduino number.
 
-This spec covers what the firmware must do on this hardware: pin use, peripheral setup, I2C addresses, and the firing and safety rules. It is based on schematic rev v2.0 (2025-11-23). The radio command protocol and the left/right serial protocol are defined in separate documents.
+This spec covers what the firmware must do on this hardware: pin use, peripheral setup, I2C addresses, and the firing and safety rules. It is based on schematic rev v2.0 (2025-11-23) with the REV C rework (see [Board modifications](#board-modifications)). The radio command protocol and the left/right serial protocol are defined in separate documents.
 
 The KiCad design files and this spec are in the [albachten/LineSlat](https://github.com/albachten/LineSlat) repo on GitHub.
 
@@ -23,7 +23,7 @@ The battery connects to J8 or reaches the board as +BAT on pins 2, 6 and 8 of ei
 - **SW1 (POWER)** is a DPDT switch. One pole feeds +BAT through D2 to +18V, which powers the logic. The other pole feeds +BAT through D1 to SW2.
 - **SW2 (ARM)** connects V_ARM to the second pole of SW1.
 
-In the off or safe position, each switch connects its output to a bleeder resistor: R42 (10K) for +18V and R41 (5K1) for V_ARM. These discharge C1 and C2/C3 in about 1 s.
+In the off or safe position, each switch connects its output to a bleeder resistor: R42 (10K) for +18V and R41 (5K1) for V_ARM. These discharge C1 (470 µF) and C2/C3 (940 µF together). After SW2 goes to safe, V_ARM takes about 2.3 s to drop below 10 V and about 4.8 s to read as safe, so the [arm check](#arm-check) can still read armed or unknown during that time.
 
 | SW1 | SW2 | Logic (3V3) | +18V | V_ARM | ARM LED |
 | --- | --- | --- | --- | --- | --- |
@@ -115,7 +115,7 @@ Each board has two independent half-duplex RS-485 ports. Each one is a point-to-
 - **TX enable.** The enable pin drives both DE and ~RE. High enables the driver and turns off the receiver. Low returns to receive. Before setting it low, call `flush()`. In the SAMD core this waits until the last stop bit has been shifted out.
 - **RX while sending.** RO is high-impedance while transmitting, so the RX pin floats. Enable the RX pin's internal pull-up, or discard anything received while the enable pin is high.
 - **Idle bus.** The THVD1400 has receiver fail-safe, so an idle, open or shorted bus reads as idle (logic 1). The board has no bias resistors.
-- **Supported chain.** v2.0 boards support up to 8 stations with the master in the middle: 4 slaves on one side and 3 on the other, with at most 10 ft (3 m) of cable per link. With every board firing at once, the far board's +BAT stays above about 8.5 V even with a nearly empty 16 V battery. That keeps U5 in regulation without help from C1, and the far match still gets about 2 A. Longer chains or links, or a master at one end, need the redesign in SUGGESTIONS.md §2.1.
+- **Supported chain.** Current boards (v2.0 PCB) support up to 8 stations with the master in the middle: 4 slaves on one side and 3 on the other, with at most 10 ft (3 m) of cable per link. With every board firing at once, the far board's +BAT stays above about 8.5 V even with a nearly empty 16 V battery. That keeps U5 in regulation without help from C1, and the far match still gets about 2 A. Longer chains or links, or a master at one end, need the redesign in SUGGESTIONS.md §2.1.
 - **Errors during fires.** A slave's fire current returns to the master's battery over the cable GND, which shifts the ground between boards by several volts per link (about 0.84 Ω per 30 m of Cat5, so about 4 V at 5 A). Expect corrupted or lost messages during and just after a fire. The serial protocol must use a checksum and retries.
 - **Speed.** The THVD1400 supports up to 500 kbps. The baud rate and message format are defined in the serial protocol document.
 - **Setup.** The LineSlat variant does not create either UART, so the firmware must create both:
@@ -236,15 +236,16 @@ Firing needs two independent switches, the high-side switch and a cue's low-side
 8. **One cue at a time.** All eight cues share R37 and the shunt. Firing two at once splits the current and may not light either match.
 9. **D9 high only with cue pins low.** Set D9 high only when all cue pins are low, at the start of a fire or for an arm check. Never set D9 high during a continuity test.
 10. **Watchdog.** Enable the WDT with a timeout of about 1 s. A reset leaves all pins high-impedance, which turns Q1–Q8 and Q10 off.
-11. **Brown-out.** Enable BOD33 at about 2.9 V. 3V3 is regulated, but on a far board in a chain the cable voltage can fall below what U5 needs (about 6 V at +BAT, after D2 and D3) while every unit fires. U5 then runs only from C1 (100 µF behind D2). From 16 V, C1 holds U5 up for about 70 ms at a 40 mA 3V3 load and about 35 ms at 80 mA. To keep that margin:
+11. **Brown-out.** Enable BOD33 at about 2.9 V. 3V3 is regulated, but on a far board in a chain the cable voltage can fall below what U5 needs (about 6 V at +BAT, after D2 and D3) while every unit fires. U5 then runs only from C1 (470 µF behind D2, on CapBoard). From 16 V, C1 holds U5 up for an estimated 315 ms at a 40 mA 3V3 load and 155 ms at 80 mA, which covers a full 100 ms pulse. To keep that margin:
     - Keep the 3V3 load low during a fire: do not refresh the OLED and do not transmit on RS-485 (see §5.6 of the radio protocol in the pyro repo). The radio acknowledgement may still go during the fire: only the chain's master has a radio, and it runs from its own battery, so its 3V3 doesn't depend on the cable.
     - If a board browns out during a fire, it resets and its cue pins go low, which ends the pulse. Rule 4 then applies.
 12. **Clean up after firing.** After every fire, or any fault such as a command timeout or radio or serial error, drive all cue pins low first, then D9, so the low-side FET breaks the current.
 
 ## Board modifications
 
-Rev v2.0 boards need one rework before they are used:
+Rev v2.0 boards need two reworks. A board with both is labelled **REV C**:
 
 - **Q10 base pull-down.** Solder a 10K resistor (0603 or 0805) across Q10 pins 1 (base) and 2 (emitter, GND). This keeps the high-side switch off while D9 floats during reset and boot. To check it, arm the board, hold SW3 (RESET) and measure ECOMMON. It must read about 2.9 V, not V_ARM. The resistor is on the schematic as R56 (0603), marked as not on the PCB. The next PCB needs a footprint for it.
+- **CapBoard.** Replace C1–C3 with the [CapBoard](CapBoard/README.md) daughter board. It carries 470 µF capacitors, each bank with a 10 Ω series resistor and a bypass diode, so the PWR and ARM switches no longer carry the capacitor inrush. It needs no firmware change. [REVC.md](REVC.md) has the fitting steps, the checks, and the precautions for boards that don't have it yet.
 
 The other proposed hardware changes for the next revision are listed in [SUGGESTIONS.md](SUGGESTIONS.md).
