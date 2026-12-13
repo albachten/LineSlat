@@ -252,6 +252,112 @@
 	(net 111 "Net-(U6-IN+)")
 	(net 112 "Net-(U6-IN-)")
 	(net 113 "Net-(R31-Pad2)")
+	(footprint "CapBoard_3D"
+		(layer "F.Cu")
+		(uuid "3fd66db3-28a0-431e-afa4-c3d0046ddaa9")
+		(at 106.6 136.3)
+		(descr "REV C CapBoard, 3D view only. No copper. Origin = bottom left corner")
+		(property "Reference" "CAPBOARD"
+			(at 25 -16.5 0)
+			(layer "F.Fab")
+			(uuid "ae3fbb2e-4de0-4cf8-96b9-2e453a6097b3")
+			(effects (font (size 1 1) (thickness 0.15)))
+		)
+		(property "Value" "CapBoard_3D"
+			(at 25 1.5 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "580ea053-cebe-4939-9666-be1206d70449")
+			(effects (font (size 1 1) (thickness 0.15)))
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5a86f7a9-8113-4c71-8ecd-c0b11dc9c5ab")
+			(effects (font (size 1 1) (thickness 0.15)))
+		)
+		(property "Description" "REV C CapBoard, 3D view only"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "60872b9b-1556-400a-bffc-2dc2c6c26dac")
+			(effects (font (size 1 1) (thickness 0.15)))
+		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(fp_line
+			(start 2.000000 -15.300000)
+			(end 48.000000 -15.300000)
+			(stroke (width 0.1) (type default))
+			(layer "F.Fab")
+			(uuid "778a2db7-a10e-4283-b76a-03de4a215176")
+		)
+		(fp_arc
+			(start 48.000000 -15.300000)
+			(mid 49.414214 -14.714214)
+			(end 50.000000 -13.300000)
+			(stroke (width 0.1) (type default))
+			(layer "F.Fab")
+			(uuid "8419a49d-3a40-4357-87e1-8edb33a9d988")
+		)
+		(fp_line
+			(start 50.000000 -13.300000)
+			(end 50.000000 -2.000000)
+			(stroke (width 0.1) (type default))
+			(layer "F.Fab")
+			(uuid "d64151bc-7dbc-4a5c-9b66-e07a04b1919a")
+		)
+		(fp_arc
+			(start 50.000000 -2.000000)
+			(mid 49.414214 -0.585786)
+			(end 48.000000 0.000000)
+			(stroke (width 0.1) (type default))
+			(layer "F.Fab")
+			(uuid "2545c3f5-82bd-4636-ab56-3fbba878dd71")
+		)
+		(fp_line
+			(start 48.000000 0.000000)
+			(end 2.000000 0.000000)
+			(stroke (width 0.1) (type default))
+			(layer "F.Fab")
+			(uuid "eeff51ae-cf3b-413f-9e65-da1c28dbf13a")
+		)
+		(fp_arc
+			(start 2.000000 0.000000)
+			(mid 0.585786 -0.585786)
+			(end 0.000000 -2.000000)
+			(stroke (width 0.1) (type default))
+			(layer "F.Fab")
+			(uuid "078b6f73-4aa8-4905-a8bb-bb21753b4b60")
+		)
+		(fp_line
+			(start 0.000000 -2.000000)
+			(end 0.000000 -13.300000)
+			(stroke (width 0.1) (type default))
+			(layer "F.Fab")
+			(uuid "29840eca-fa23-4c57-9da0-6f4a57bde181")
+		)
+		(fp_arc
+			(start 0.000000 -13.300000)
+			(mid 0.585786 -14.714214)
+			(end 2.000000 -15.300000)
+			(stroke (width 0.1) (type default))
+			(layer "F.Fab")
+			(uuid "f0e44539-df38-46e1-b80b-e3089c2c27da")
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/CapBoard/CapBoard.step"
+			(offset
+				(xyz 0 0 2)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "004e9495-8196-4ddb-876d-65cfa531c083")
@@ -5584,6 +5690,7 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD9_3DMODEL_DIR}/Capacitor_THT.3dshapes/CP_Radial_D6.3mm_P2.50mm.step"
+			(hide yes)
 			(offset
 				(xyz 0 0 0)
 			)
@@ -14446,6 +14553,7 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD9_3DMODEL_DIR}/Capacitor_THT.3dshapes/CP_Radial_D6.3mm_P2.50mm.step"
+			(hide yes)
 			(offset
 				(xyz 0 0 0)
 			)
@@ -26360,6 +26468,7 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD9_3DMODEL_DIR}/Capacitor_THT.3dshapes/CP_Radial_D6.3mm_P2.50mm.step"
+			(hide yes)
 			(offset
 				(xyz 0 0 0)
 			)

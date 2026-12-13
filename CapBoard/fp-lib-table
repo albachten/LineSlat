@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "CapBoard") (type "KiCad") (uri "${KIPRJMOD}/CapBoard.pretty") (options "") (descr "CapBoard footprints"))
+)

@@ -1,0 +1,82 @@
+(footprint "LineSlat_CapHoles_P2.50mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Wire holes matching CP_Radial_D6.3mm_P2.50mm on LineSlat (0.8 mm drill). No courtyard: a capacitor may sit on top")
+	(property "Reference" "REF**"
+		(at 1.25 -2 0)
+		(layer "F.SilkS")
+		(uuid "7352da1c-20eb-4040-a65d-46c824cb383b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "LineSlat_CapHoles_P2.50mm"
+		(at 1.25 2 0)
+		(layer "F.Fab")
+		(uuid "8b234015-df5d-4dc3-9238-e78a4d3e7d44")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e41b5779-6469-4420-828a-8a0b93ec0729")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9e8c3b7b-7e3b-4e38-88e9-cbf0db5bd49f")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole exclude_from_bom)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_circle
+		(center 1.25 0)
+		(end 4.4 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "5845d027-6d3f-4492-8b49-f66dc9e88598")
+	)
+	(pad "1" thru_hole roundrect
+		(at 0 0)
+		(size 1.6 1.6)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(roundrect_rratio 0.15625)
+		(uuid "0511f70a-e8f0-4210-b1a4-6b6fa5b5fc9a")
+	)
+	(pad "2" thru_hole circle
+		(at 2.5 0)
+		(size 1.6 1.6)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "6b70e2c8-66af-4b6e-add2-ebb576c2e66c")
+	)
+	(embedded_fonts no)
+)
