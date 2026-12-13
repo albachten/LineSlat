@@ -12,9 +12,12 @@ This is an ARM Cortex M0 board with:
 
 Note: this board can also be used as an 8 cue standalone fireworks controller.
 
-![PCB](v2.0/LineSlat.png)
+The images show REV C: the v2.0 PCB with the rework in [REVC.md](REVC.md), including the [CapBoard](CapBoard/README.md) daughter board.
+The board as first built is in [v2.0](v2.0/).
 
-![Schematic](v2.0/LineSlat.svg)
+![PCB](revC/LineSlat.png)
 
-[Schematic pdf](v2.0/LineSlat.pdf)
+![Schematic](revC/LineSlat.svg)
+
+[Schematic pdf](revC/LineSlat.pdf)
 

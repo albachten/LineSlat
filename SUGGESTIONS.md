@@ -13,7 +13,8 @@ The items are ordered by priority within each section. Items marked **(spec)** a
 The cue FETs Q1–Q8 have 1M gate pull-downs, but the D9_FIRE → R25 → Q10 base net has none. The only load on D9 is LED9 and R30, which draw almost nothing below about 1.6 V. While the MCU is in reset or booting, D9 floats. If the board powers up already armed, a few hundred nA of leakage times Q10's hFE can give tens of µA of collector current. Q9 starts to turn on with only about 10 µA through R50.
 
 - **v2.0 rework:** 10K (0603 or 0805) across Q10 pin 1 (base) and pin 2 (emitter, GND). See the [Board modifications](SOFTWARE_SPEC.md#board-modifications) section of the spec. **(spec)**
-- **Next revision:** put the 10K on the schematic next to R25.
+- **Schematic:** done. The 10K is R56, next to R25, marked as not on the PCB.
+- **Next PCB:** give R56 a footprint.
 - With the 10K fitted, D9 high still gives about 2.75 V open-circuit at the base through R25 (2K). The resistor takes only about 65 µA of the roughly 1.3 mA base drive, so Q10 still saturates.
 
 ### 1.2 A shorted Q9 plus a continuity test fires a cue

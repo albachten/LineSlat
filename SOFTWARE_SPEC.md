@@ -245,6 +245,6 @@ Firing needs two independent switches, the high-side switch and a cue's low-side
 
 Rev v2.0 boards need one rework before they are used:
 
-- **Q10 base pull-down.** Solder a 10K resistor (0603 or 0805) across Q10 pins 1 (base) and 2 (emitter, GND). This keeps the high-side switch off while D9 floats during reset and boot. To check it, arm the board, hold SW3 (RESET) and measure ECOMMON. It must read about 2.9 V, not V_ARM. The next revision will put this resistor on the schematic.
+- **Q10 base pull-down.** Solder a 10K resistor (0603 or 0805) across Q10 pins 1 (base) and 2 (emitter, GND). This keeps the high-side switch off while D9 floats during reset and boot. To check it, arm the board, hold SW3 (RESET) and measure ECOMMON. It must read about 2.9 V, not V_ARM. The resistor is on the schematic as R56 (0603), marked as not on the PCB. The next PCB needs a footprint for it.
 
 The other proposed hardware changes for the next revision are listed in [SUGGESTIONS.md](SUGGESTIONS.md).

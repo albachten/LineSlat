@@ -4024,7 +4024,7 @@
 		(path "/792da913-42e0-4558-980e-b6c9cf152430")
 		(sheetname "/")
 		(sheetfile "LineSlat.kicad_sch")
-		(attr through_hole)
+		(attr through_hole exclude_from_bom dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 1.29 -3.23)
@@ -13066,7 +13066,7 @@
 		(path "/c62e824e-765a-4b72-a219-9229072ddae8")
 		(sheetname "/")
 		(sheetfile "LineSlat.kicad_sch")
-		(attr through_hole)
+		(attr through_hole exclude_from_bom dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 1.29 -3.23)
@@ -25019,7 +25019,7 @@
 		(path "/c1712d30-05a4-42bb-bb38-11e749a3a768")
 		(sheetname "/")
 		(sheetfile "LineSlat.kicad_sch")
-		(attr through_hole)
+		(attr through_hole exclude_from_bom dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 1.29 -3.23)
